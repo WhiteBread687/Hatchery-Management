@@ -1,0 +1,1 @@
+"""Hatchery backend application."""

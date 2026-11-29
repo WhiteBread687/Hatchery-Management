@@ -1,2 +1,4 @@
 pylogix
 pandas
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
