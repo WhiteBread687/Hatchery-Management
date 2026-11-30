@@ -1,0 +1,47 @@
+# Data Collector Settings
+#     > Put All Sensitive Data in .env
+
+usgs:
+  lookback_hours: 6
+  sites:
+    - source_key: usgs_clearwater_peck
+      name: Clearwater River near Peck (USGS 13341050)
+      monitoring_location_id: USGS-13341050
+      points:
+        discharge: {parameter_code: "00060", unit: cfs, description: River discharge}
+        water_temp: {parameter_code: "00010", unit: degC, description: Water temperature}
+
+corps:
+  lookback_hours: 6
+  office: NWDP
+  projects:
+    - source_key: usace_dworshak
+      name: Dworshak Dam (USACE)
+      points:
+        outflow:
+          timeseries: DWR.Flow-Out.Ave.1Hour.1Hour.CBT-REV
+          unit: cfs
+          description: Total dam outflow, hourly average
+        tailrace_water_temp:
+          timeseries: DWQI.Temp-Water.Inst.15Minutes.0.Best
+          unit: degC
+          description: Tailrace water temperature at Ahsahka (same gauge as USGS 13341000)
+
+plc:
+  tags_file: backend/config/plc_tags.csv
+  poll_seconds: 60
+  digital_heartbeat_seconds: 900
+  timeout_seconds: 5
+  controllers:
+    C_LOGIX:
+      source_key: plc_c_logix
+      name: ControlLogix PLC (FactoryTalk shortcut C_LOGIX)
+      ip_env: PLC1_IP
+      slot: 0
+    Kelt_Facility:
+      source_key: plc_kelt_facility
+      name: ControlLogix PLC (FactoryTalk shortcut Kelt_Facility)
+      ip_env: PLC2_IP
+      slot: 0
+
+# survey123...

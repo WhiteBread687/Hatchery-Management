@@ -242,3 +242,6 @@ data/temp/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# PLC Data Protection
+backend/config/plc_tags.csv
