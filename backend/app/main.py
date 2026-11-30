@@ -6,11 +6,10 @@
 #               Clean Run Returns 0
 #               Error Run Returns 1
 #       > Run From Backend Directory Examples:
-#               python -m app.main usgs
-#               python -m app.main corps
-#               python -m app.main plc
+#               python -m app.main usgs | corps | plc
+#               python -m app.main usgs | corps
 #               python -m app.main plc --loop
-#               python -m app.main plc --config path/to/config.yaml
+#               python -m app.main plc --config PATH TO NEW CONFIG FILE
 
 # Standard Libraries
 import argparse
